@@ -4,6 +4,6 @@ class AuthModels {
 
   AuthModels({required this.message, required this.status});
   factory AuthModels.fromJson(Map<String, dynamic> json) {
-    return AuthModels(message: json["message"], status: json["status"]);
+    return AuthModels(message: json["message"], status: json["statusCode"]);
   }
 }

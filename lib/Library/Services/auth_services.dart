@@ -9,7 +9,10 @@ class AuthServices {
   }) async {
     Response response = await dio.post(
       "https://librarysystemflutterteam.runasp.net/api/Registration/SignIn",
+      data: {"Email": email, "Password": password},
     );
+    print(response.data);
+    print(response.data.runtimeType);
     return AuthModels.fromJson(response.data);
   }
 
@@ -21,6 +24,12 @@ class AuthServices {
   }) async {
     final response = await dio.post(
       "https://librarysystemflutterteam.runasp.net/api/Registration/SignUp",
+      data: {
+        "Email": email,
+        "Password": password,
+        "Name": name,
+        "Phone": phone,
+      },
     );
     return AuthModels.fromJson(response.data);
   }

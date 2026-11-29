@@ -6,7 +6,7 @@ class LibService {
   static Future<Book> get() async {
     try {
       Response response = await dio.get(
-        " https://librarysystemflutterteam.runasp.net/api/Book/GetBooks/",
+        "https://librarysystemflutterteam.runasp.net/api/Book/GetBooks/",
       );
       return Book.fromJson(response.data);
     } on DioException catch (dioError) {

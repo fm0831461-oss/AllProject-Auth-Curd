@@ -77,7 +77,7 @@ class SignUpScreen extends StatelessWidget {
                 }
                 if (!context.mounted) return;
               },
-              child: Text("Login"),
+              child: Text("Sign Up"),
             ),
             TextButton(
               onPressed: () {

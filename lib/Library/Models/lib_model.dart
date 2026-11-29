@@ -1,11 +1,11 @@
 class LibModel {
   final int id;
   final String imageUrl;
-  final double price;
+  final num price;
   final String title;
   final String author;
   final String description;
-  final double rate;
+  final num rate;
 
   LibModel({
     required this.id,

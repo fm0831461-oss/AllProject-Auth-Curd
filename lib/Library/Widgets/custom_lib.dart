@@ -18,18 +18,17 @@ class CustomLib extends StatelessWidget {
       child: Card(
         elevation: 10,
         child: ListTile(
-          leading: SizedBox(
-            height: 100,
-            width: 100,
-            child: Image.network(
-              lib.imageUrl,
-              errorBuilder: (context, error, stackTrace) =>
-                  Icon(Icons.broken_image),
-            ),
+          leading: Image.network(
+            lib.imageUrl,
+            errorBuilder: (context, error, stackTrace) =>
+                Icon(Icons.broken_image),
           ),
+
           title: Text(lib.title),
           subtitle: Text("${lib.price}"),
+
           trailing: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [Icon(Icons.star_sharp), Text("${lib.rate}")],
           ),
         ),

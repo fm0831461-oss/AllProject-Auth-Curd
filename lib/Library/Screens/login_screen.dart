@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movie/Library/Provider/auth_provider.dart';
+import 'package:movie/Library/Screens/home_screen.dart';
 import 'package:movie/Library/Screens/sign_up_screen.dart';
 import 'package:movie/Library/Widgets/custom_auth.dart';
-import 'package:movie/Movie/Screens/home_screen.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatelessWidget {
