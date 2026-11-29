@@ -8,4 +8,10 @@ class LibProvider extends ChangeNotifier {
     book = await LibService.get();
     notifyListeners();
   }
+
+  Future<void> search({required String title}) async {
+    if (title.isEmpty) return;
+    book = await LibService.search(title: title);
+    notifyListeners();
+  }
 }

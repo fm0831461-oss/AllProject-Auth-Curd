@@ -15,4 +15,17 @@ class LibService {
       throw Exception("other error${other.toString()}");
     }
   }
+
+  static Future<Book> search({required String title}) async {
+    try {
+      Response response = await dio.get(
+        "https://librarysystemflutterteam.runasp.net/api/Book/GetBookByName?Bookname=$title",
+      );
+      return Book.fromJson(response.data);
+    } on DioException catch (dioError) {
+      throw Exception(dioError.message);
+    } catch (other) {
+      throw Exception("other error${other.toString()}");
+    }
+  }
 }
