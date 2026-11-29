@@ -8,7 +8,6 @@ class MovieServices {
       Response response = await dio.get(
         "https://apimovie.runasp.net/api/Movies/",
       );
-      print("GET MOVIES RESPONSE: ${response.data}");
       return MovieData.fromJson(response.data);
     } on DioException catch (dioError) {
       throw Exception(dioError.message);

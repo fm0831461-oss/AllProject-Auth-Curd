@@ -30,13 +30,7 @@ class SeatScreen extends StatelessWidget {
                 final currentMov = movList.firstWhere(
                   (item) => item.id == data.id,
                 );
-                debugPrint("========== SEATS ==========");
 
-                for (var seat in currentMov.seat) {
-                  debugPrint(
-                    "Seat: ${seat.seatNumber} | Status: ${seat.status}",
-                  );
-                }
                 return GridView.builder(
                   itemCount: currentMov.seat.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
