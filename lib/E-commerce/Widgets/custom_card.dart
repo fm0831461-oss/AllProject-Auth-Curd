@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:movie/E-commerce/Models/card_model.dart';
-import 'package:movie/E-commerce/Models/model_product.dart';
 import 'package:movie/E-commerce/Provider/card_provider.dart';
 import 'package:provider/provider.dart';
 
 class CustomCard extends StatelessWidget {
   final CardModel model;
   const CustomCard({super.key, required this.model});
-
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -16,6 +14,7 @@ class CustomCard extends StatelessWidget {
         title: Text(model.productName),
         subtitle: Text("\$${model.price}"),
         trailing: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
               onPressed: () {

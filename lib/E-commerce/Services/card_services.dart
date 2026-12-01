@@ -13,8 +13,7 @@ class CardServices {
         "https://e-shoppingapi.runasp.net/api/Cart/",
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
-      print("STATUS: ${response.statusCode}");
-      print("RESPONSE: ${response.data}");
+
       return Cart.fromJson(response.data);
     } on DioException catch (dioError) {
       throw Exception(dioError.message);
@@ -47,7 +46,7 @@ class CardServices {
     try {
       SharedPreferences shard = await SharedPreferences.getInstance();
       String? token = shard.getString("token");
-      await dio.post(
+      await dio.put(
         "https://e-shoppingapi.runasp.net/api/Cart/$id",
         data: {"quantity": quantity},
         options: Options(headers: {"Authorization": "Bearer $token"}),
