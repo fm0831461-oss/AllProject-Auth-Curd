@@ -13,6 +13,8 @@ class CardServices {
         "https://e-shoppingapi.runasp.net/api/Cart/",
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
+      print("STATUS: ${response.statusCode}");
+      print("RESPONSE: ${response.data}");
       return Cart.fromJson(response.data);
     } on DioException catch (dioError) {
       throw Exception(dioError.message);
@@ -32,7 +34,7 @@ class CardServices {
       await dio.post(
         "https://e-shoppingapi.runasp.net/api/Cart/",
         data: {"productId": productId, "quantity": quantity},
-        options: Options(headers: {"Authorization": "Bearer$token"}),
+        options: Options(headers: {"Authorization": "Bearer $token"}),
       );
     } on DioException catch (dioError) {
       throw Exception(dioError.message);
@@ -48,7 +50,7 @@ class CardServices {
       await dio.post(
         "https://e-shoppingapi.runasp.net/api/Cart/$id",
         data: {"quantity": quantity},
-        options: Options(headers: {"Authorization": "Bearer$token"}),
+        options: Options(headers: {"Authorization": "Bearer $token"}),
       );
     } on DioException catch (dioError) {
       throw Exception(dioError.message);
@@ -63,7 +65,7 @@ class CardServices {
       String? token = shard.getString("token");
       await dio.delete(
         "https://e-shoppingapi.runasp.net/api/Cart/$id",
-        options: Options(headers: {"Authorization": "Bearer$token"}),
+        options: Options(headers: {"Authorization": "Bearer $token"}),
       );
     } on DioException catch (dioError) {
       throw Exception(dioError.message);
