@@ -11,16 +11,19 @@ class CardProvider extends ChangeNotifier {
 
   Future<void> add({required int productId, required int quantity}) async {
     await CardServices.add(productId: productId, quantity: quantity);
-    notifyListeners();
+    // notifyListeners();
+    await get();
   }
 
   Future<void> update({required int id, required int quantity}) async {
     await CardServices.update(id: id, quantity: quantity);
-    notifyListeners();
+    // notifyListeners();
+    await get();
   }
 
   Future<void> delete({required int id}) async {
     await CardServices.delete(id: id);
-    notifyListeners();
+    // notifyListeners();
+    await get();
   }
 }

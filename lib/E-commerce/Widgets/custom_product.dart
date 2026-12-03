@@ -10,34 +10,32 @@ class CustomProduct extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cPro = context.read<CardProvider>();
-    return Expanded(
-      child: Card(
-        child: Column(
-          children: [
-            SizedBox(
-              height: 100,
-              width: 100,
-              child: Image.network(
-                model.image,
-                errorBuilder: (context, error, stackTrace) => Icon(Icons.image),
-              ),
+    return Card(
+      child: Column(
+        children: [
+          SizedBox(
+            height: 100,
+            width: 100,
+            child: Image.network(
+              model.image,
+              errorBuilder: (context, error, stackTrace) => Icon(Icons.image),
             ),
-            Text(model.name),
-            // SizedBox(height: 10),
-            // Text(model.description),
-            // SizedBox(height: 10),
-            // Text("\$${model.price}"),
-            // Spacer(),
+          ),
+          Text(model.name),
+          // SizedBox(height: 10),
+          // Text(model.description),
+          // SizedBox(height: 10),
+          // Text("\$${model.price}"),
+          // Spacer(),
 
-            ElevatedButton(
-              onPressed: () async {
-                await cPro.add(productId: model.id, quantity: 1);
-              },
+          ElevatedButton(
+            onPressed: () async {
+              await cPro.add(productId: model.id, quantity: 1);
+            },
 
-              child: Text("Add"),
-            ),
-          ],
-        ),
+            child: Text("Add"),
+          ),
+        ],
       ),
     );
   }

@@ -14,8 +14,10 @@ class AuthServices {
         data: {"email": email, "password": password},
       );
       AuthModel model = AuthModel.fromJson(response.data);
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      await prefs.setString("token", model.token!);
+      if (model.status) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        await prefs.setString("token", model.token!);
+      }
       return model;
     } on DioException catch (dioError) {
       throw Exception(dioError.message);

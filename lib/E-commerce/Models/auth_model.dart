@@ -7,7 +7,7 @@ class AuthModel {
     return AuthModel(
       message: json["message"],
       status: json["status"],
-      token: json["data"]?["token"],
+      token: json["data"]?["token"] ?? "",
     );
   }
 }
